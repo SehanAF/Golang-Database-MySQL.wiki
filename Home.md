@@ -36,4 +36,8 @@
   > username:password@tcp(host:port)/database_name
 * Jika object sql.DB sudah tidak digunakan lagi, disarankan untuk menutupnya menggunakan function Close()
 
+# Kode : Membuka Koneksi ke Database (gambar)
+
+# Praktek (Gambar)
+
 
