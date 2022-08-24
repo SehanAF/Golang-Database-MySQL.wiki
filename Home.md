@@ -40,4 +40,45 @@
 
 # Praktek (Gambar)
 
+# Eksekusi Perintah SQL
+* Saat membuat aplikasi menggunakan database, sudah pasti kita ingin berkomunikasi dengan database menggunakan perintah SQL.
+* Di Golang juga menyediakan function yang bisa kita gunakan untuk mengirim perintah SQL ke database menggunakan funtion (DB)ExecContext(context, sql, params).
+* Ketika mengirim perintah SQL, kita butuh mengirimkan context, dan seperti yang sudah pernah kita pelajari di course Golang Context, dengan context, kita bisa mengirim siyyal cancel jika kita ingin membatalkan pengiriman perintah SQL.
+
+# Kode : Membuat Table Customer (gambar)
+
+# Praktek (gambar)
+
+# Kode : Mengirim Perintah SQL Insert (Gambar)
+
+# Praktek (gambar)
+
+# Query SQL 
+* Untuk operasi SQL yang tidak membutuhkan hasil, kita bisa menggunakan perintah Exec, namun jika kita membutuhkan result, seperti SELECT SQL, kita bisa menggunakan funtion yang berbeda.
+* Function untuk melakukan query ke database, bisa menggunakan function (DB)QueryContext(context, sql, params).
+
+# Kode : Query SQL (gambar)
+
+# Rows 
+* Hasil Query function adalah sebuah data structs sql.Rows
+* Rows digunakan untuk melakukan iterasi terhadap hasil dari query.
+* Kita bisa menggunakan funtion(Rows)Next()(boolean) untuk melakukan iterasi terhadap data hasil query, jika return data false, artinya sudah tidak ada data lagi di dalam result.
+* Untuk membaca tiap data, kita bisa menggunakan(Rows)Scan(columns...)
+* Dan jangan lupa, setelah menggunakan Rows, jangan lupa untuk menutupnya menggunakan (Rows)Close().
+
+* Kode : Rows (gambar)
+
+# Tipe Data Column
+* Sebelumnya kita hanya membuat table dengan tipe data di kolom nya berupa VARCHAR.
+* Unutk VARCHAR di database, biasanya kita gunakan String di Golang.
+* Bagaimana dengan tipe data yang lain?
+* Apa representasinya di Golang, misal tipe data timestamp, date dan lain-lain.
+
+# Kode : Alter Table Customer (gambar)
+
+# Mapping Tipe Data (gambar)
+
+# Kode : Insert Data Customer (gambar)
+
+# Kode : Query SQL(1) (gambar)
 
