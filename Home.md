@@ -165,4 +165,33 @@
 * Materi database transaction sudah dibahas tuntas di materi MySQL database, jadi silahkan pelajadi di course tersebut.
 * Di course ini kita akan fokus bagaimana menggunakan database transaction di Golang
 
+## A.47. Transaction di Golang
+* Secara default, semua perintah SQL yang kita kirim menggunakan Golang akan otomatis di commit, atau istilahnya auto commit
+* Namun kita bisa menggunakan fitur transaksi sehingga SQK yang kita kirim tidak secara otomatis di commit ke database
+* Untuk memulai transaksi, kita bisa menggunakan function **(DB)Begin()**, dimana akan menghasilkan struct Tx yang merupakan representasi Transaction.
+* Struct Tx ini yang kita gunakan sebagai pengganti DB untuk melakukan transaksi, dimana hampir semua function di DB ada di Tx, seperti Exec, Query atau Prepare
+* Setelah selsai prosses transaksi, kita bisa gunakan function **(Tx)Commit()** untuk melakukan commit atau Rollback().
+
+## A.48. Kode : Database Transaction (gambar)
+
+## A.49. Repository Pattern 
+* Dalam buku Domain-Driven Design, Eric Evans menjelaskan bahwa "repository is a mechanism for encapsulating storage, retrieval, adn search behavior, which emulates a collections of objects"
+* Pattern Repository ini biasanya digunakan sebagai jembatan antar busines logic aplikasi kita dengan semua perintah SQL ke database
+* Jadi semua perintah SQL akan ditulis di Repository, sedangkan business logic kode program kita hanya cukup menggunakan Repository tersebut.
+
+## A.50. Diagram Repository Pattern (gambar)
+
+## A.51. Entity/Model
+* Dalam pemrograman berorientasi object, biasanya sebuah tabel di database akan selalu dibuat representasinya sebagai class Entity atau Model, namun di Golang, karena tidak mengenal Claass, jadi kita akan representasikan data dalam bentuk Struct.
+* Ini bisa mempermudah ketika membuat kode program
+* Misal ketika kita query ke Repository, dibanding mengembalikan array, alangkah baiknya Repository melakukan konversi terlebih dahulu ke struct Entity/Model, sehingga kita tinggal menggunakan objectnya saja.
+
+## A.52. Kode : Struct Mode/Entity (gambar)
+
+## A.53. Kode : Interface Repository (gambar)
+
+## A.54. Kode : Impelementasi Repository (gambar)
+
+## A.55. Kode : Implementasi New Repository (gambar)
+
 
