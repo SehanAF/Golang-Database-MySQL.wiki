@@ -142,3 +142,27 @@
 
 ## A.41. Kode : (Result) LastInsertedId() (gambar)
 
+## A.42. Query atau Exec dengan Parameter
+* Saat kita menggunakan Function Query atau Exec yang menggunakan parameter, sebenarnya implementasi dibawah nya menggunakan Prepare Statement
+* Jadi tahapan pertama statement nya disiapkan terlebih dahulu, setelah itu baru di isi dengan parameter
+* Kadang ada kasus kita ingin melakukan beberapa hal yang sama sekaligus, hanya berbeda parameternya, Misal insert data langsung banyak
+* Pembuatan Prepare Statement bisa dilakukan dengan manual, tanpa harus menggunakan Query atau Exec dengan parameter.
+
+## A.43. Prepare Statement
+* Saat kita membuat Prepare Statement, secara otomatis akan mengenali koneksi database yang digunakan
+* Sehingga ketika kita mengeksekusi Prepare Statement berkali-kali, maka akan menggunakna koneksi yang sama dan lebih efisien karena pembuatan prepare statement nya hanya sekali diawal saja.
+* Jika menggunakan Query dan Exec dengan parameter, kita tidak bisa menjamin bahwa koneksi yang digunakan akan sama, oleh karena itu, bisa jadi prepare statement akan selalu dibuat berkali-kali walaupun kita menggunakan SQL yang sama
+* Untuk membuat Prepare Statement, kita bisa menggunakan function **(DB)Prepare(context,sql)**
+* Prepare Statement direpresentasikan dalam struct database/sql.Stmt
+* Sama seperti resouce sql lainnya, Stmt harus di Close() jika sudah tidak digunakan lagi.
+
+## A.44. Kode : Membuat Prepare Statement (gambar)
+
+## A.45. Kode : Eksekusi Prepare Statement (gambar)
+
+## A.46. Database Transaction 
+* Salah satu fitur andalan di database adalah transaction
+* Materi database transaction sudah dibahas tuntas di materi MySQL database, jadi silahkan pelajadi di course tersebut.
+* Di course ini kita akan fokus bagaimana menggunakan database transaction di Golang
+
+
